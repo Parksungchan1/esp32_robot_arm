@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 
-DATASET_DIR = Path("C:/Users/parks/esp32_robot_arm/datasets")
+DATASET_DIR = Path("C:/Users/parks/esp32_robot_arm/newdatasets")
 JUMP_THRESHOLD = 20
 
 def check_episodes():

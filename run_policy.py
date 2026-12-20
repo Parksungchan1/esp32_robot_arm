@@ -11,20 +11,21 @@ from lerobot.policies.act.modeling_act import ACTPolicy
 from lerobot.policies.factory import make_pre_post_processors
 from lerobot.processor.converters import PolicyAction
 
-MODEL_PATH = "C:/Users/parks/esp32_robot_arm/training_output/checkpoints/last/pretrained_model"
+MODEL_PATH = "C:/Users/parks/esp32_robot_arm/newtrain_output/checkpoints/last/pretrained_model"
+# MODEL_PATH = "C:/Users/parks/esp32_robot_arm/training_output/checkpoints/last/pretrained_model"  # 4차 음료전달
 COM_PORT   = "COM3"
 BAUD_RATE  = 115200
 FPS        = 30
 FRAME_MS   = int(1000 / FPS)
 
-ANGLE_MIN = np.array([0,   0,   0,   0,   0,  20], dtype=np.float32)
+ANGLE_MIN = np.array([20,   0,   0,   0,   0,  20], dtype=np.float32)
 ANGLE_MAX = np.array([180, 180, 180, 180, 180, 110], dtype=np.float32)
-MAX_DELTA = 5.0  # 프레임당 최대 이동 각도 (도). 줄이면 더 느려짐
+MAX_DELTA = 15.0  # 프레임당 최대 이동 각도 (도). 줄이면 더 느려짐
 
 # 가변저항(POT) 읽기값 → 실제 서보 PWM 보정 오프셋
 # 자율동작 테스트 후 빗나가는 방향/크기 측정하여 채울 것
 # 예: S1이 항상 +15° 더 가면 → 0: -15
-POT_TO_PWM = np.array([1,0, 0, 0, 0, 3], dtype=np.float32)  # S1~S6
+POT_TO_PWM = np.array([6, 0, 0, 0, 0, 3], dtype=np.float32)  # S1~S6
 
 
 def init_cameras():
@@ -162,3 +163,6 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+

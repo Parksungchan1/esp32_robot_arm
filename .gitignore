@@ -6,3 +6,6 @@ __pycache__/
 *.pyc
 .vscode/
 venv/
+new_lerobot_dataset/
+newdatasets/
+newtrain_output/
